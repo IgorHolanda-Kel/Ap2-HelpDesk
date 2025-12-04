@@ -1,0 +1,79 @@
+/*
+  login.component.css
+  Estilos da página de login com gradiente e card centralizado.
+  - Define layout flexbox, cores do tema e responsividade.
+*/
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(to right, #161fcd, #31d5ca);
+  padding: 20px;
+}
+
+.login-card {
+  width: 400px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  background-color: rgba(0, 0, 0, 0.85);
+  transition: transform 0.3s ease;
+  color: #ffffff;
+}
+
+.login-card:hover {
+  transform: scale(1.02);
+}
+
+.login-logo {
+  width: 100%;
+  max-width: 250px;
+  margin: 10px 0 20px 0;
+}
+
+.login-input {
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.login-button {
+  width: 100%;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.login-button:hover {
+  background-color: #4db858;
+  color: #fff;
+}
+
+.assinatura {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #4db858;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 480px) {
+  .login-card {
+    width: 90%;
+    padding: 15px;
+  }
+
+  .login-logo {
+    max-width: 180px;
+  }
+
+  .assinatura {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .login-card {
+    width: 70%;
+  }
+}

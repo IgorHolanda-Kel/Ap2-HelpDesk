@@ -1,0 +1,55 @@
+<!--
+    login.component.html
+    Template da tela de login.
+    - Contém formulário reativo com validação de e-mail e senha.
+    - Usa Toastr para feedback e redireciona após autenticação bem-sucedida.
+-->
+<div class="login-container">
+    <mat-card class="login-card">
+        <h2>Help Desk - Etágio Suprvisionado 2</h2>
+        <img src="assets/Unicatolica_logo.webp" alt="unicatolica" class="login-logo">
+
+        <form [formGroup]="formGroup" (ngSubmit)="fazerLogin()"> 
+            
+            <mat-form-field appearance="fill" class="login-input">
+                <mat-label>Email</mat-label>
+                <input 
+                    matInput 
+                    placeholder="Digite seu e-mail" 
+                    type="email" 
+                    formControlName="email" 
+                    required>
+                
+                <mat-error *ngIf="validaCampos('email')"> 
+                    <span *ngIf="formGroup.controls['email'].errors?.required">O campo e-mail é obrigatório.</span>
+                    <span *ngIf="formGroup.controls['email'].errors?.email">E-mail inválido.</span>
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="fill" class="login-input">
+                <mat-label>Senha</mat-label>
+                <input 
+                    matInput 
+                    placeholder="Digite sua senha" 
+                    type="password" 
+                    formControlName="senha" 
+                    required>
+                
+                <mat-error *ngIf="validaCampos('senha')">
+                    <span *ngIf="formGroup.controls['senha'].errors?.required">O campo senha é obrigatório.</span>
+                    <span *ngIf="formGroup.controls['senha'].errors?.minlength">A senha deve ter no mínimo 3 caracteres.</span>
+                </mat-error>
+            </mat-form-field>
+
+            <button 
+                mat-raised-button 
+                color="primary" 
+                class="login-button"
+                [disabled]="formGroup.invalid" 
+                type="submit">
+                Login
+            </button>
+        </form>
+        <p class="assinatura">Desenvolvido por <strong>Igor Holanda</strong></p>
+    </mat-card>
+</div>

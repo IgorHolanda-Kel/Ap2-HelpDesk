@@ -1,0 +1,62 @@
+/*
+  header.component.css
+  Estilos do cabeçalho (toolbar) da aplicação.
+  - Define barra de ferramentas, logo, título e informações de usuário com responsividade.
+*/
+
+/* Estilo da barra de ferramentas (mat-toolbar) */
+.header-toolbar {
+    /* Define o fundo e a cor do texto */
+    background-color: #f5f5f5; /* Um cinza claro para o fundo */
+    color: #333; /* Cor escura para o texto */
+    height: 60px; /* Altura padrão para o cabeçalho */
+    padding: 0 20px; /* Espaçamento interno nas laterais */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Sombra suave para destacar */
+}
+
+/* Estilo do Logo */
+.header-logo {
+    height: 40px; /* Ajusta a altura da imagem SVG */
+    margin-right: 15px; /* Espaço entre o logo e o título */
+    /* Garante que a imagem seja responsiva se necessário */
+    max-width: 100%; 
+}
+
+/* Estilo do Título Principal */
+.header-title {
+    font-size: 1.25rem; /* Tamanho de fonte maior para o título */
+    font-weight: 500; /* Levemente em negrito */
+}
+
+/* Espaçador (push items to the right) */
+.spacer {
+    /* O mais importante: força o elemento a ocupar todo o espaço disponível, 
+       empurrando os elementos seguintes para a direita */
+    flex: 1 1 auto;
+}
+
+/* Informações do Usuário (Olá, Usuário!) */
+.user-info {
+    font-size: 0.9rem;
+    margin-left: 10px; /* Espaço entre o botão de notificação e o nome do usuário */
+    font-weight: 400;
+}
+
+/* Estilo para o ícone de notificação */
+.example-icon {
+    color: #666; /* Cor do ícone */
+}
+
+/* Estilos de responsividade ou ajustes de alinhamento */
+@media (max-width: 600px) {
+    .header-toolbar {
+        height: 56px;
+        padding: 0 10px;
+    }
+    .header-title {
+        font-size: 1rem;
+    }
+    .user-info {
+        display: none; /* Esconde o nome do usuário em telas muito pequenas */
+    }
+}

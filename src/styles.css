@@ -1,0 +1,8 @@
+/*
+	styles.css
+	Estilos globais da aplicação.
+	- Configure fontes, reset de margens e estilos aplicáveis globalmente.
+*/
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

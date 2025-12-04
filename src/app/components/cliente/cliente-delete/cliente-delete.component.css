@@ -1,0 +1,54 @@
+/*
+    cliente-delete.component.css
+    Estilos para a confirmação de exclusão de cliente.
+*/
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    width: 100%;
+}
+
+.full-width {
+    width: 500px; /* Um pouco menor, focado na confirmação */
+    padding: 20px;
+}
+
+.delete-content {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.warning-text {
+    display: flex;
+    align-items: center;
+    color: #f44336; /* Cor de aviso do Material */
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #f44336;
+    border-radius: 4px;
+    background-color: #ffebee; /* Light red background */
+}
+
+.warning-text mat-icon {
+    margin-right: 8px;
+}
+
+.data-display p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+
+.data-display strong {
+    min-width: 80px; /* Ajuda a alinhar as colunas */
+    display: inline-block;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+}

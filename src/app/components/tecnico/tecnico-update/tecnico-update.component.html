@@ -1,0 +1,93 @@
+<!-- src/app/components/tecnico/tecnico-update/tecnico-update.component.html -->
+
+<!--
+  tecnico-update.component.html
+  Template para atualização de técnico.
+  - Formulário reativo para editar dados do técnico e seleção de perfis.
+-->
+<div class="container">
+  <mat-card class="form-card">
+    <mat-card-header>
+      <mat-card-title class="title-form">Atualização de Técnico</mat-card-title>
+      <mat-card-subtitle>ID: {{ tecnico.id }} - Data de Criação: {{ tecnico.dataCriacao | date: 'dd/MM/yyyy' }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- Formulário Reativo -->
+      <form class="form" [formGroup]="formGroup" (ngSubmit)="update()">
+
+        <!-- Seção de Dados Pessoais -->
+        <mat-card-subtitle class="section-title">Dados Pessoais</mat-card-subtitle>
+        <div class="input-group">
+          
+          <!-- Campo Nome -->
+          <mat-form-field appearance="outline">
+            <mat-label>Nome Completo*</mat-label>
+            <input matInput formControlName="nome" placeholder="Ex: João da Silva">
+            <mat-icon matSuffix>person</mat-icon>
+            <mat-error *ngIf="nome && nome.invalid && (nome.dirty || nome.touched)">
+              O nome deve ter no mínimo 3 caracteres.
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Campo CPF (Desabilitado após cadastro, se o backend for restritivo) -->
+          <mat-form-field appearance="outline">
+            <mat-label>CPF</mat-label>
+            <input matInput formControlName="cpf" [value]="tecnico.cpf" mask="000.000.000-00">
+            <mat-icon matSuffix>badge</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="input-group">
+          <!-- Campo Email -->
+          <mat-form-field appearance="outline">
+            <mat-label>E-mail*</mat-label>
+            <input matInput formControlName="email" placeholder="Ex: email@dominio.com">
+            <mat-icon matSuffix>email</mat-icon>
+            <mat-error *ngIf="email && email.invalid && (email.dirty || email.touched)">
+              E-mail inválido.
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Campo Senha (Opcional) -->
+          <mat-form-field appearance="outline">
+            <mat-label>Nova Senha (Opcional)</mat-label>
+            <input matInput formControlName="senha" type="password" placeholder="Mínimo 6 caracteres para alteração">
+            <mat-icon matSuffix>lock</mat-icon>
+            <mat-error *ngIf="senha && senha.invalid && (senha.dirty || senha.touched)">
+              A senha deve ter no mínimo 6 caracteres.
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Seção de Perfis -->
+        <mat-card-subtitle class="section-title">Perfis de Acesso*</mat-card-subtitle>
+        <div class="perfis-container">
+          <button 
+            *ngFor="let perfil of perfis"
+            mat-stroked-button 
+            [color]="isPerfilSelected(perfil) ? 'primary' : 'basic'" 
+            (click)="addPerfil(perfil)"
+            type="button"
+            class="perfil-button"
+          >
+            {{ perfil }}
+          </button>
+        </div>
+        <mat-error *ngIf="perfisControl && perfisControl.invalid && (perfisControl.dirty || perfisControl.touched)">
+          Selecione pelo menos um perfil.
+        </mat-error>
+
+        <!-- Seção de Ações -->
+        <div class="action-buttons">
+          <button mat-raised-button color="primary" type="submit">
+            <mat-icon>save</mat-icon> Atualizar
+          </button>
+          <button mat-stroked-button color="warn" (click)="cancelar()" type="button">
+            <mat-icon>cancel</mat-icon> Cancelar
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,38 @@
+<!--
+  cliente-delete.component.html
+  Template de confirmação para exclusão de cliente.
+  - Exibe alerta e pede confirmação ao usuário antes de realizar DELETE.
+-->
+<div class="container">
+  <mat-card class="full-width">
+    <mat-card-header>
+      <mat-card-title>Excluir Cliente</mat-card-title>
+      <mat-card-subtitle
+        >Confirme a exclusão do registro abaixo.</mat-card-subtitle
+      >
+    </mat-card-header>
+    <hr />
+    <mat-card-content class="delete-content">
+      <!-- Conteúdo de exibição do cliente (simplificado) -->
+      <div class="warning-text">
+        <mat-icon>warning</mat-icon>
+        <span>ATENÇÃO: Esta ação é irreversível!</span>
+      </div>
+    </mat-card-content>
+    <hr />
+    <mat-card-actions class="action-buttons">
+      <!-- Botões de Ação -->
+      <button (click)="delete()" mat-raised-button color="warn">
+        <mat-icon>delete</mat-icon> Excluir
+      </button>
+
+      <!-- CORREÇÃO: Usando '..' para voltar para a rota pai (/nav/clientes) -->
+      <mat-card-actions class="action-buttons">
+        <!-- ... Botão Atualizar ... -->
+        <button (click)="cancelar()" mat-raised-button color="warn">
+          <mat-icon>cancel</mat-icon> Cancelar
+        </button>
+      </mat-card-actions>
+    </mat-card-actions>
+  </mat-card>
+</div>

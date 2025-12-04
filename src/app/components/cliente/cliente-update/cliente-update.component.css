@@ -1,0 +1,56 @@
+/*
+  cliente-update.component.css
+  Estilos para o formulário de atualização de cliente.
+  - Define layout centralizado, campos e seção de perfis com checkbox.
+*/
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh; /* Altura da viewport para centralizar */
+    width: 100%;
+}
+
+.full-width {
+    width: 600px; /* Largura definida para o card do formulário */
+    padding: 20px;
+}
+
+.form {
+    min-width: 150px;
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+}
+
+/* Estilos para a seção de Checkboxes de Perfis */
+.perfis-section {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.12); /* Linha sutil para delimitar a área */
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.perfis-checkboxes {
+    display: flex;
+    gap: 20px; /* Espaçamento entre os checkboxes */
+    margin-top: 10px;
+}
+
+.perfil-error {
+    margin-top: 5px;
+}

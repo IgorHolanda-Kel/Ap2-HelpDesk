@@ -1,0 +1,88 @@
+<!--
+  tecnico-list.component.html
+  Template da lista de técnicos com tabela, filtros e ações.
+-->
+<div class="container">
+  <h1>Técnicos Cadastrados</h1>
+
+  <div class="header-actions">
+    <!-- Botão para Cadastrar Novo Técnico -->
+    <button mat-flat-button color="primary" class="botao-novo" routerLink="create">
+      <mat-icon>add</mat-icon>
+      Novo Técnico
+    </button>
+    
+    <!-- Campo de Filtro (Busca) -->
+    <mat-form-field appearance="standard" class="search-field">
+      <mat-label>Buscar Técnico</mat-label>
+      <input matInput (keyup)="applyFilter($event)" placeholder="Ex. João ou 123.456" #input>
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+  </div>
+
+
+  <!-- Tabela de Listagem de Técnicos -->
+  <div class="mat-elevation-z8 content-table">
+
+    <!-- Adicionado matSort para ordenação -->
+    <mat-table [dataSource]="listagemTecnicos" matSort>
+
+      <!-- Coluna ID (Ordenável) -->
+      <ng-container matColumnDef="id">
+        <mat-header-cell *matHeaderCellDef mat-sort-header> ID </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.id}} </mat-cell>
+      </ng-container>
+
+      <!-- Coluna Nome (Ordenável) -->
+      <ng-container matColumnDef="nome">
+        <mat-header-cell *matHeaderCellDef mat-sort-header> Nome </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.nome}} </mat-cell>
+      </ng-container>
+
+      <!-- Coluna CPF (Ordenável) -->
+      <ng-container matColumnDef="cpf">
+        <mat-header-cell *matHeaderCellDef mat-sort-header> CPF </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.cpf}} </mat-cell>
+      </ng-container>
+
+      <!-- Coluna Email (Ordenável) -->
+      <ng-container matColumnDef="email">
+        <mat-header-cell *matHeaderCellDef mat-sort-header> Email </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{element.email}} </mat-cell>
+      </ng-container>
+      
+      <!-- Coluna Data de Criação (Ordenável) -->
+      <ng-container matColumnDef="dataCriacao">
+        <mat-header-cell *matHeaderCellDef mat-sort-header> Data de Criação </mat-header-cell>
+        <!-- Formatação da data usando o date pipe: dd/MM/yyyy -->
+        <mat-cell *matCellDef="let element"> {{element.dataCriacao | date: 'dd/MM/yyyy'}} </mat-cell>
+      </ng-container>
+
+      <!-- Coluna Ações (Não ordenável) -->
+      <ng-container matColumnDef="acoes">
+        <mat-header-cell *matHeaderCellDef> Ações </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <button mat-icon-button color="accent" [routerLink]="['update', element.id]">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" [routerLink]="['delete', element.id]">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+      
+      <!-- Linha exibida quando a tabela está vazia -->
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" [attr.colspan]="displayedColumns.length">Nenhum técnico encontrado. Filtro: "{{input.value}}"</td>
+      </tr>
+
+    </mat-table>
+
+    <!-- Paginador -->
+    <mat-paginator [pageSizeOptions]="[5, 10, 25, 50]" showFirstLastButtons></mat-paginator>
+
+  </div>
+</div>

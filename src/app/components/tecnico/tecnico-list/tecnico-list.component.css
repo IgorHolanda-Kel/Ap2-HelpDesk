@@ -1,0 +1,90 @@
+/*
+    tecnico-list.component.css
+    Estilos para a lista de técnicos (tabela, filtros e botões de ação).
+*/
+
+.container {
+    width: 95%; 
+    max-width: 1400px; 
+    margin: 30px auto; 
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.08); 
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+}
+
+h1 {
+    font-size: 2rem; 
+    font-weight: 500; 
+    margin-bottom: 25px; 
+    border-bottom: 2px solid; 
+    padding-bottom: 10px;
+}
+
+.header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.botao-novo {
+    height: 48px; 
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 4px rgba(63, 81, 181, 0.3); 
+    transition: all 0.3s ease;
+}
+
+.botao-novo:hover {
+    box-shadow: 0 4px 8px rgba(63, 81, 181, 0.5);
+}
+
+.search-field {
+    width: 350px; 
+}
+
+.content-table {
+    overflow-x: auto; 
+    border-radius: 8px; 
+}
+
+mat-table {
+    width: 100%;
+    min-width: 800px; 
+    border-collapse: collapse; 
+}
+
+mat-header-cell {
+    font-weight: 700; 
+    font-size: 1.05rem; 
+    background-color: rgba(0, 0, 0, 0.08); 
+    padding: 15px 8px; 
+}
+
+mat-cell {
+    font-size: 0.95rem;
+    padding: 12px 8px; 
+    border-bottom: 1px solid; 
+}
+
+mat-row:hover {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.mat-column-acoes {
+    flex: 0 0 120px; 
+    text-align: center;
+}
+
+.mat-column-acoes button {
+    margin: 0 4px;
+}
+
+mat-paginator {
+    border-top: 1px solid;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    padding: 10px 0;
+}

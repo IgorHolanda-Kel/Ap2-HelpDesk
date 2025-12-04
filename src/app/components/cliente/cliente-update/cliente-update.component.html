@@ -1,0 +1,106 @@
+<!--
+  cliente-update.component.html
+  Template para edição de cliente.
+  - Preenche o formulário com os dados existentes e permite atualização (senha opcional).
+-->
+<div class="container">
+  <mat-card class="full-width">
+    <mat-card-header>
+      <mat-card-title
+        >Atualização de Cliente (ID:
+        {{ formGroup.get("id")?.value }})</mat-card-title
+      >
+      <mat-card-subtitle>Edite os dados do cliente.</mat-card-subtitle>
+    </mat-card-header>
+    <hr />
+    <mat-card-content>
+      <form [formGroup]="formGroup" class="form">
+        <mat-form-field class="full-width">
+          <mat-label>Nome</mat-label>
+          <input
+            matInput
+            formControlName="nome"
+            required
+            placeholder="Ex. João da Silva"
+          />
+          <mat-error *ngIf="nome?.invalid"
+            >O nome precisa de no mínimo 3 caracteres</mat-error
+          >
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>CPF</mat-label>
+          <input
+            matInput
+            formControlName="cpf"
+            [disabled]="true"
+            [required]="true"
+            placeholder="Ex. 12345678900"
+          />
+          <mat-error *ngIf="cpf?.invalid"
+            >O CPF deve ter 11 caracteres</mat-error
+          >
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>E-mail</mat-label>
+          <input
+            matInput
+            formControlName="email"
+            required
+            placeholder="Ex. seu.email@exemplo.com"
+          />
+          <mat-error *ngIf="email?.invalid">{{
+            getEmailErrorMessage()
+          }}</mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Nova Senha (opcional)</mat-label>
+          <input
+            matInput
+            formControlName="senha"
+            type="password"
+            placeholder="Deixe em branco para não alterar"
+          />
+        </mat-form-field>
+
+        <div class="perfis-section">
+          <label class="mat-body-strong">Selecione os Perfis:</label>
+          <div class="perfis-checkboxes">
+            <mat-checkbox
+              *ngFor="let perfil of perfisDisponiveis"
+              [checked]="isPerfilSelected(perfil)"
+              (change)="addPerfil(perfil)"
+            >
+              {{ perfil }}
+            </mat-checkbox>
+            <mat-error
+              *ngIf="perfisControl?.invalid && perfisControl?.touched"
+              class="perfil-error"
+            >
+              É necessário selecionar pelo menos um perfil.
+            </mat-error>
+          </div>
+        </div>
+      </form>
+    </mat-card-content>
+    <hr />
+    <mat-card-actions class="action-buttons">
+      <button
+        (click)="update()"
+        [disabled]="formGroup.invalid"
+        mat-raised-button
+        color="accent"
+      >
+        <mat-icon>save</mat-icon> Atualizar
+      </button>
+      <mat-card-actions class="action-buttons">
+        <!-- ... Botão Atualizar ... -->
+        <button (click)="cancelar()" mat-raised-button color="warn">
+          <mat-icon>cancel</mat-icon> Cancelar
+        </button>
+      </mat-card-actions>
+    </mat-card-actions>
+  </mat-card>
+</div>

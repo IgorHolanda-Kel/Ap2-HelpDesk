@@ -1,0 +1,76 @@
+/*
+  cliente-list.component.css
+  Estilos da lista de clientes (tabela, filtros, botões e responsividade).
+*/
+
+/* --- Container Principal --- */
+.container {
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2rem; 
+    font-weight: 500; 
+    margin-bottom: 25px; 
+    border-bottom: 2px solid; 
+    padding-bottom: 10px;
+}
+
+/* --- Header e Ações (Botão + Busca) --- */
+.header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.search-field {
+    width: 350px;
+}
+
+.botao-novo {
+    font-weight: 600;
+}
+
+/* --- Tabela --- */
+.content-table {
+    overflow-x: auto; /* Garante scroll em telas pequenas */
+    border-radius: 8px;
+    background-color: #fff;
+}
+.mat-table {
+    width: 100%;
+    min-width: 900px; /* Aumentado para acomodar as novas larguras */
+}
+
+/* Estilos para células de Status e Prioridade */
+.mat-cell {
+    font-weight: 500;
+    padding-right: 16px !important;
+}
+
+/* Ações */
+.mat-column-acoes {
+    flex: 0 0 100px; /* Espaço fixo para os botões */
+    text-align: center;
+    padding-right: 0 !important;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .header-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-field {
+        width: 100%;
+        order: 1; /* Coloca o campo de busca primeiro no celular */
+    }
+
+    .botao-novo {
+        width: 100%;
+        order: 2;
+    }
+}
+

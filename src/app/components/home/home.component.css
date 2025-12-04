@@ -1,0 +1,75 @@
+/*
+  home.component.css
+  Estilos da página inicial (home/dashboard).
+  - Define layout centralizado, card com sombra e responsividade para mobile.
+*/
+
+.home-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 64px); /* ajusta para nav fixa */
+  padding: 20px;
+}
+
+.home-card {
+  width: 90%;
+  max-width: 800px;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.home-logo {
+  width: 80px;
+  margin-right: 20px;
+}
+
+.home-title h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #161fcd;
+}
+
+.home-title h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: bold;
+  color: #161fcd;
+}
+
+.home-description p {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+  .home-header {
+    flex-direction: column;
+  }
+
+  .home-logo {
+    margin-bottom: 10px;
+  }
+
+  .home-title h1 {
+    font-size: 22px;
+  }
+
+  .home-description p {
+    font-size: 14px;
+  }
+}

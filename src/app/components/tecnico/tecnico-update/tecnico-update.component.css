@@ -1,0 +1,96 @@
+/* src/app/components/tecnico/tecnico-update/tecnico-update.component.css */
+
+/*
+  tecnico-update.component.css
+  Estilos específicos do formulário de atualização de técnico.
+  - Arquivo mantido para customizações locais do layout do formulário.
+*/
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh; 
+    padding: 30px;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 800px; /* Largura máxima para formulário */
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); 
+    padding: 20px;
+}
+
+.title-form {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #1a237e;
+    padding-bottom: 5px;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #3f51b5; 
+    border-bottom: 1px solid #e0e0e0;
+    padding: 10px 0 5px 0;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group {
+    display: flex;
+    gap: 20px; 
+    width: 100%;
+}
+
+.input-group mat-form-field {
+    flex-grow: 1;
+}
+
+/* Estilo para os botões de perfil */
+.perfis-container {
+    display: flex;
+    gap: 15px;
+    margin: 10px 0 20px 0;
+}
+
+.perfil-button {
+    text-transform: uppercase;
+    font-weight: 500;
+    border-width: 2px !important;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 20px;
+}
+
+.action-buttons button {
+    height: 48px;
+    min-width: 120px;
+    font-weight: 500;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .input-group {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .perfis-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

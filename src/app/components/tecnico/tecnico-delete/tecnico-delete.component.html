@@ -1,0 +1,43 @@
+<!--
+  tecnico-delete.component.html
+  Template de confirmação de exclusão de técnico.
+  - Exibe os dados do técnico e solicita confirmação antes de deletar.
+-->
+<div class="container delete-container">
+  <mat-card class="delete-card">
+    <mat-card-header>
+      <mat-card-title class="title-delete">Confirmação de Exclusão</mat-card-title>
+      <mat-card-subtitle class="subtitle-warn">Tem certeza que deseja EXCLUIR este Técnico?</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content class="content-delete">
+      
+      <!-- Dados do Técnico para Revisão -->
+      <div class="data-block">
+        <p><strong>ID:</strong> {{ tecnico.id }}</p>
+        <p><strong>Nome:</strong> {{ tecnico.nome }}</p>
+        <p><strong>CPF:</strong> {{ tecnico.cpf }}</p>
+        <p><strong>E-mail:</strong> {{ tecnico.email }}</p>
+        <p><strong>Data de Criação:</strong> {{ tecnico.dataCriacao | date: 'dd/MM/yyyy' }}</p>
+        <p><strong>Perfis:</strong> 
+          <span *ngFor="let perfil of tecnico.perfis; last as isLast">
+            {{ perfil }}<span *ngIf="!isLast">, </span>
+          </span>
+        </p>
+      </div>
+
+    </mat-card-content>
+    
+    <!-- Seção de Ações -->
+    <mat-card-actions class="action-buttons delete-buttons">
+      <button mat-raised-button color="warn" (click)="delete()">
+        <mat-icon>delete_forever</mat-icon> Confirmar Exclusão
+      </button>
+
+      <button mat-stroked-button color="primary" (click)="cancelar()">
+        <mat-icon>cancel</mat-icon> Cancelar
+      </button>
+
+    </mat-card-actions>
+  </mat-card>
+</div>

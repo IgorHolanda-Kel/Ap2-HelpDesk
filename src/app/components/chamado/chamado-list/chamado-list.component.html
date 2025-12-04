@@ -1,0 +1,125 @@
+<!--
+  chamado-list.component.html
+  Template da lista de chamados.
+  - Contém tabela com ordenação, filtro, botões para criar, editar e visualizar chamados.
+-->
+<div class="container">
+  <h1>Chamados Registrados</h1>
+
+  <div class="header-actions">
+    <!-- Botão para Cadastrar Novo Chamado -->
+    <button
+      mat-flat-button
+      color="primary"
+      class="botao-novo"
+      routerLink="create"
+    >
+      <mat-icon>add</mat-icon>
+      Novo Chamado
+    </button>
+
+    <!-- Campo de Filtro (Busca) -->
+    <mat-form-field appearance="standard" class="search-field">
+      <mat-label>Buscar Chamado</mat-label>
+      <input matInput (keyup)="applyFilter($event)" #input />
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+  </div>
+
+  <div class="mat-elevation-z8 content-table">
+    <mat-table [dataSource]="dataSource" matSort>
+      <!-- Coluna ID (Ordenável) -->
+      <ng-container matColumnDef="id">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          ID
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{ element.id }} </mat-cell>
+      </ng-container>
+
+      <!-- Coluna Nome (Ordenável) -->
+      <ng-container matColumnDef="titulo">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Título
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{ element.titulo }} </mat-cell>
+      </ng-container>
+
+      <!-- Coluna CPF (Ordenável) -->
+      <ng-container matColumnDef="cliente">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Cliente ID
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{ element.cliente }} </mat-cell>
+      </ng-container>
+
+      <!-- Coluna Email (Ordenável) -->
+      <ng-container matColumnDef="tecnico">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+          Técnico ID
+        </mat-header-cell>
+        <mat-cell *matCellDef="let element"> {{ element.tecnico }} </mat-cell>
+      </ng-container>
+
+      <ng-container matColumnDef="dataAbertura">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Data Abertura</th>
+        <td mat-cell *matCellDef="let element">{{ element.dataAbertura }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="prioridade">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Prioridade</th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [class]="retornaPrioridade(element.prioridade)"
+        >
+          {{ retornaPrioridade(element.prioridade) }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+        <td
+          mat-cell
+          *matCellDef="let element"
+          [class]="retornaStatus(element.status)"
+        >
+          {{ retornaStatus(element.status) }}
+        </td>
+      </ng-container>
+
+      <!-- Coluna Ações (Não ordenável) -->
+      <ng-container matColumnDef="acoes">
+        <mat-header-cell *matHeaderCellDef> Ações </mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <button
+            mat-icon-button
+            color="accent"
+            [routerLink]="['update', element.id]"
+          >
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            color="eye"
+            [routerLink]="['read', element.id]"
+          >
+            <mat-icon
+              ><span class="material-symbols-outlined">
+                visibility
+              </span></mat-icon
+            >
+          </button>
+        </mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+      <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+    </mat-table>
+
+    <!-- Paginador -->
+    <mat-paginator
+      [pageSizeOptions]="[5, 10, 25, 50]"
+      showFirstLastButtons
+    ></mat-paginator>
+  </div>
+</div>

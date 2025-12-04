@@ -1,0 +1,106 @@
+<!--
+  cliente-create.component.html
+  Template do formulário de cadastro de cliente.
+  - Campos: nome, CPF, email, senha e seleção de perfis.
+  - Exibe mensagens de erro e controla estado via FormGroup.
+-->
+<div class="container">
+  <mat-card class="full-width">
+    <mat-card-header>
+      <mat-card-title>Cadastro de Cliente</mat-card-title>
+      <mat-card-subtitle>Preencha os dados do novo cliente.</mat-card-subtitle>
+    </mat-card-header>
+    <hr />
+    <mat-card-content>
+      <form [formGroup]="formGroup" class="form">
+        <mat-form-field class="full-width">
+          <mat-label>Nome</mat-label>
+          <input
+            matInput
+            formControlName="nome"
+            required
+            placeholder="Ex. João da Silva"
+          />
+          <mat-error *ngIf="nome?.invalid"
+            >O nome precisa de no mínimo 3 caracteres</mat-error
+          >
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>CPF</mat-label>
+          <input
+            matInput
+            formControlName="cpf"
+            required
+            placeholder="Ex. 12345678900"
+            maxlength="11"
+          />
+          <mat-error *ngIf="cpf?.invalid"
+            >O CPF deve ter 11 caracteres (somente números)</mat-error
+          >
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>E-mail</mat-label>
+          <input
+            matInput
+            formControlName="email"
+            required
+            placeholder="Ex. seu.email@exemplo.com"
+          />
+
+          <mat-error *ngIf="email?.invalid">
+            {{ getEmailErrorMessage() }}
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Senha</mat-label>
+          <input
+            matInput
+            formControlName="senha"
+            type="password"
+            required
+            placeholder="Mínimo 6 caracteres"
+          />
+          <mat-error *ngIf="senha?.invalid"
+            >A senha precisa de no mínimo 6 caracteres</mat-error
+          >
+        </mat-form-field>
+
+        <div class="perfis-section">
+          <label class="mat-body-strong">Selecione os Perfis:</label>
+          <div class="perfis-checkboxes">
+            <mat-checkbox
+              *ngFor="let perfil of perfisDisponiveis"
+              [checked]="isPerfilSelected(perfil)"
+              (change)="addPerfil(perfil)"
+            >
+              {{ perfil }}
+            </mat-checkbox>
+            <mat-error
+              *ngIf="perfisControl?.invalid && perfisControl?.touched"
+              class="perfil-error"
+            >
+              É necessário selecionar pelo menos um perfil.
+            </mat-error>
+          </div>
+        </div>
+      </form>
+    </mat-card-content>
+    <hr />
+    <mat-card-actions class="action-buttons">
+      <button
+        (click)="create()"
+        [disabled]="formGroup.invalid"
+        mat-raised-button
+        color="primary"
+      >
+        <mat-icon>person_add</mat-icon> Cadastrar
+      </button>
+      <button routerLink="../" mat-raised-button color="warn">
+        <mat-icon>cancel</mat-icon> Cancelar
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

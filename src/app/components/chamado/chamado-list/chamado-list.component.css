@@ -1,0 +1,101 @@
+/*
+  chamado-list.component.css
+  Estilos da lista de chamados (tabela com status/prioridade coloridos, filtros e responsividade).
+*/
+
+/* --- Container Principal --- */
+.container {
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2rem; 
+    font-weight: 500; 
+    margin-bottom: 25px; 
+    border-bottom: 2px solid; 
+    padding-bottom: 10px;
+}
+
+/* --- Header e Ações (Botão + Busca) --- */
+.header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.search-field {
+    width: 300px;
+    max-width: 100%;
+}
+
+.botao-novo {
+    font-weight: 600;
+}
+
+/* --- Tabela --- */
+.content-table {
+    overflow-x: auto; /* Garante scroll em telas pequenas */
+    border-radius: 8px;
+    background-color: #fff;
+}
+/* Cores para Status e Prioridade (Exemplos) */
+.ABERTO, .BAIXA { color: #43a047; font-weight: bold; }
+.ANDAMENTO, .MEDIA { color: #fbc02d; font-weight: bold; }
+.ENCERRADO, .ALTA { color: #e53935; font-weight: bold; }
+
+.mat-table {
+    width: 100%;
+    min-width: 900px; /* Aumentado para acomodar as novas larguras */
+}
+
+/* Estilos para células de Status e Prioridade */
+.mat-cell {
+    font-weight: 500;
+    padding-right: 16px !important;
+}
+
+/* --- ESTILOS DE LARGURA PARA ESPAÇAMENTO CORRETO --- */
+
+.mat-column-dataAbertura {
+    /* Garante espaço suficiente para a data e hora (ex: 01/01/2024 10:30) */
+    flex: 0 0 160px; 
+    padding-right: 24px !important; /* Aumenta o espaçamento à direita */
+}
+
+.mat-column-prioridade {
+    /* Garante que a prioridade não fique comprimida */
+    flex: 0 0 110px;
+}
+
+.mat-column-status {
+    /* Garante que o status não fique comprimido */
+    flex: 0 0 150px; 
+}
+
+/* Ações */
+.mat-column-acoes {
+    flex: 0 0 100px; /* Espaço fixo para os botões */
+    text-align: center;
+    padding-right: 0 !important;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .header-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-field {
+        width: 100%;
+        order: 1; /* Coloca o campo de busca primeiro no celular */
+    }
+
+    .botao-novo {
+        width: 100%;
+        order: 2;
+    }
+}
+

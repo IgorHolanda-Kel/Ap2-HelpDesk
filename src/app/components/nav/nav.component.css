@@ -1,0 +1,52 @@
+/*
+  nav.component.css
+  Estilos para o componente de navegação lateral (sidenav).
+  - Define largura, cores e comportamento do botão de menu.
+*/
+.container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 130px;
+  background-color: #2f2f2f;
+  color: white;
+}
+
+mat-icon {
+  margin-right: 10px;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+mat-list-item:hover {
+  background-color: #424242;
+}
+
+.conteudo {
+  padding: 20px;
+}
+
+.botao-menu{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+    transition: all 0.2s ease-in-out;
+    padding: 0;
+}
+
+.botao-menu:active {
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+    transform: translateY(1px);
+}
+
+.icon-menu{
+    align-items: center;
+    justify-content: center;
+    margin: 5px;
+}
